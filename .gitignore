@@ -1,0 +1,19 @@
+# Python environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local secrets and Streamlit secrets
+.env
+.streamlit/secrets.toml
+
+# User documents and generated application data
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+
