@@ -1600,8 +1600,9 @@ def _handle_chat_message(
             f"{user_message}\n\n"
             f"The PDF selected in the app is `{selected_pdf}`. "
             "If the user's request refers to the uploaded or selected PDF, "
-            "use the read_pdf tool with this exact file_path. Do not ask the "
-            "user to upload it again."
+            "use retrieve_document with this exact file_path and the user's "
+            "question. Set overview=true for a summary or broad overview. Do "
+            "not ask the user to upload it again."
         )
     if attached_image_path:
         agent_message += (
@@ -1612,8 +1613,9 @@ def _handle_chat_message(
     if attached_document_path:
         agent_message += (
             f"\n\nThe user attached a document named `{attached_document_name}` at "
-            f"`{attached_document_path}`. Use read_document with this exact "
-            "file_path to read it. Answer based on its extracted contents."
+            f"`{attached_document_path}`. Use retrieve_document with this exact "
+            "file_path and the user's question. Set overview=true for a summary "
+            "or broad overview. Ground the answer in retrieved passages."
         )
 
     user_entry = {"role": "user", "content": user_message}
@@ -1963,8 +1965,9 @@ def main() -> None:
                             )
 
         st.caption(
-            "Use the microphone to speak. If this site cannot access your microphone, "
-            "attach a WAV, MP3, M4A, MP4, MPEG, MPGA, or WEBM voice recording instead."
+            "Use the microphone to speak. If its button shows !, open the site settings "
+            "beside this page's address, set Microphone to Allow, then reload. You can "
+            "also attach a WAV, MP3, M4A, MP4, MPEG, MPGA, or WEBM recording."
         )
         prompt = st.chat_input(
             "Message, record a voice note, or attach a file…",

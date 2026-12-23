@@ -16,6 +16,7 @@ from tools.calendar_tool import (
 )
 from tools.document_tool import read_document
 from tools.pdf_tool import read_pdf
+from tools.rag_tool import retrieve_document
 from tools.image_tool import analyze_image
 from tools.task_tool import (
     create_task,
@@ -83,6 +84,37 @@ def read_document_tool(
 
     return _run_tool(
         lambda: read_document(file_path=file_path, max_chars=max_chars)
+    )
+
+
+@tool("retrieve_document")
+def retrieve_document_tool(
+    file_path: str,
+    question: str,
+    top_k: int = 5,
+    overview: bool = False,
+) -> str:
+    """Retrieve relevant passages from an uploaded document or selected PDF.
+
+    Use this tool for questions about a document. Set overview=true for a
+    summary, overview, or main-points request so passages are sampled across
+    the document. For a specific question, leave overview=false to rank chunks
+    with BM25 sparse keyword retrieval.
+
+    Args:
+        file_path: Exact document path under data/, supplied by the app.
+        question: The user's question or requested summary of the document.
+        top_k: Number of relevant passages to return, from 1 to 8.
+        overview: Whether to sample passages across the whole document.
+    """
+
+    return _run_tool(
+        lambda: retrieve_document(
+            file_path=file_path,
+            question=question,
+            top_k=top_k,
+            overview=overview,
+        )
     )
 
 
@@ -218,6 +250,7 @@ LANGCHAIN_TOOLS = [
     read_pdf_tool,
     analyze_image_tool,
     read_document_tool,
+    retrieve_document_tool,
     create_task_tool,
     get_task_tool,
     list_tasks_tool,

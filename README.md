@@ -7,7 +7,10 @@ Calendar.
 ## Features
 
 - Chat with an OpenAI model (`gpt-4o-mini`) or a local Ollama model.
-- Read PDF, DOCX, TXT, and Markdown documents; analyze uploaded images.
+- Answer questions about PDF, DOCX, TXT, and Markdown documents with a
+  retrieval-augmented generation (RAG) pipeline; analyze uploaded images.
+- Split document text into overlapping chunks, rank relevant passages with
+  BM25 sparse retrieval, and ground model answers in cited source passages.
 - Use voice recording or attach an audio recording for transcription.
 - Create and update typed tasks with priorities and due dates; review overdue
   and upcoming tasks in the task board.
@@ -61,7 +64,8 @@ created directly in Google Calendar are not imported into the app's schedule.
 ## Demo walkthrough
 
 1. Start the app and upload a PDF in the **Documents** section of the sidebar.
-2. Ask the assistant to summarize the selected PDF or explain a topic from it.
+2. Ask the assistant to summarize the selected PDF or explain a topic from it;
+   answers use retrieved passages and include filename/page or chunk citations.
 3. Ask it to create a task with a priority and due date.
 4. Open **Tasks** to review deadline counts, filter tasks, edit a deadline, or
    mark a task complete.
@@ -75,18 +79,23 @@ created directly in Google Calendar are not imported into the app's schedule.
 Browser
   └── Streamlit app (app.py)
        ├── LangChain agent (agent/)
-       │    └── Tools (tools/): documents, images, tasks, calendar
+       │    └── Tools (tools/): BM25 RAG, documents, images, tasks, calendar
        ├── SQLite database (db/): tasks, events, execution logs
        └── Optional Google Calendar integration (integrations/)
 
 LLM provider: OpenAI API or local Ollama
 ```
 
-## Project status
+## Document retrieval
 
-PDF and document answers currently use direct text extraction. Chroma-based RAG
-is not enabled. The evaluation folder is also a scaffold and is not a completed
-benchmark suite yet.
+The RAG flow extracts text from uploaded PDF, DOCX, TXT, or Markdown files,
+splits it into overlapping chunks, ranks question-specific chunks with BM25,
+and passes the retrieved context to the configured OpenAI or Ollama model.
+Summary requests sample passages across the document. Answers cite the source
+filename and page or chunk. Retrieval is sparse and keyword-based; the app does
+not use embeddings or a vector database, so semantic matches that use different
+wording may be missed. Scanned PDFs need OCR, which is not included. The `eval/`
+folder remains a scaffold rather than a completed benchmark suite.
 
 ## Private files
 
